@@ -1,10 +1,8 @@
 
 import "dotenv/config";
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
-
 import app from "../src/app.js";
 import Task from "../src/models/Task.js";
 import "./helpers/testSetup.js";

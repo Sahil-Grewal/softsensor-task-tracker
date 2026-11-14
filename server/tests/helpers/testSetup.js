@@ -1,11 +1,9 @@
-
 import "dotenv/config";
-
 import { before, beforeEach, after } from "node:test";
 import mongoose from "mongoose";
 import Task from "../../src/models/Task.js";
 
-// Connect to the test database before running tests
+// Connect to the test database (not main DB) before running tests
 before(async () => {
   const testDatabaseUri = process.env.MONGODB_TEST_URI;
 
@@ -13,7 +11,6 @@ before(async () => {
     throw new Error("MONGODB_TEST_URI is not configured");
   }
 
-  // Prevent tests from accidentally using the development database
   const databaseName = new URL(testDatabaseUri).pathname
     .slice(1)
     .split("?")[0];
@@ -29,7 +26,7 @@ before(async () => {
   console.log("Connected to test database");
 });
 
-// Clear the collection before every individual test
+// Clear the collection before every individual test (to make each test independent)
 beforeEach(async () => {
   await Task.deleteMany({});
 });

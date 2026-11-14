@@ -1,6 +1,4 @@
-
 export const errorHandler = (err, req, res, next) => {
-  // console.error(err);
 
   // Handle malformed JSON
   if (err.type === "entity.parse.failed") {

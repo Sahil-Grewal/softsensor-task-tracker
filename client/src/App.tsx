@@ -1,19 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Plus } from 'lucide-react'
 import './App.css'
-
 import TaskForm from './components/TaskForm'
 import TaskFilters from './components/TaskFilters'
 import TaskList from './components/TaskList'
 import ConfirmDialog from './components/ConfirmDialog'
 
 import { useTasks } from './hooks/useTasks'
-import type {
-  Task,
-  TaskFormData,
-  TaskPriority,
-  TaskSortOption,
-} from './types/task'
+import type { Task, TaskFormData, TaskPriority, TaskSortOption, } from './types/task'
 
 const PRIORITY_STORAGE_KEY = 'task-tracker-priority-filter'
 const SEARCH_STORAGE_KEY = 'task-tracker-search'
@@ -29,11 +23,7 @@ const isValidSortOption = (value: unknown): value is TaskSortOption =>
   value === 'priority-high' ||
   value === 'priority-low'
 
-const readStorage = <T,>(
-  key: string,
-  fallback: T,
-  isValid: (value: unknown) => value is T,
-): T => {
+const readStorage = <T,>(key: string, fallback: T, isValid: (value: unknown) => value is T,): T => {
   try {
     const saved = localStorage.getItem(key)
 
@@ -50,8 +40,8 @@ const readStorage = <T,>(
 const saveStorage = (key: string, value: unknown) => {
   try {
     localStorage.setItem(key, JSON.stringify(value))
-  } catch {
-    // The application continues to work if storage is unavailable.
+  } catch (error) {
+    console.error('Unable to access localStorage:', error)
   }
 }
 
@@ -62,18 +52,7 @@ const isStringArray = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every(isString)
 
 function App() {
-  const {
-    tasks,
-    statusFilter,
-    setStatusFilter,
-    isLoading,
-    isSaving,
-    error,
-    createNewTask,
-    editTask,
-    removeTask,
-  } = useTasks()
-
+  const { tasks, statusFilter, setStatusFilter, isLoading, isSaving, error, createNewTask, editTask, removeTask, } = useTasks()
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null)
@@ -101,7 +80,6 @@ function App() {
     readStorage(EXPANDED_STORAGE_KEY, [], isStringArray),
   )
 
-  // Save UI preferences whenever they change.
   useEffect(() => {
     saveStorage(PRIORITY_STORAGE_KEY, priorityFilter)
   }, [priorityFilter])
@@ -138,11 +116,7 @@ function App() {
       )
     }
 
-    const priorityRank: Record<TaskPriority, number> = {
-      High: 3,
-      Medium: 2,
-      Low: 1,
-    }
+    const priorityRank: Record<TaskPriority, number> = { High: 3, Medium: 2, Low: 1, }
 
     result.sort((a, b) => {
       const dateA = new Date(a.createdAt).getTime()
@@ -233,7 +207,7 @@ function App() {
 
       setTaskToDelete(null)
     } catch {
-      // The useTasks hook already stores the error message.
+      // Err already get stored in useTasks
     } finally {
       setIsDeleting(false)
     }
