@@ -2,10 +2,12 @@ import express from "express";
 import cors from "cors";
 import taskRoutes from "./routes/taskRoutes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import apiLimiter from "./middleware/rateLimiter.js";
 
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL, }));
+app.use(apiLimiter);
 
 app.use(express.json());
 
